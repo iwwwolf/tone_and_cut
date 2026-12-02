@@ -5,7 +5,7 @@ const { master } = Astro.props;
 const url = master.bookingUrl || bookingUrl;
 ---
 
-<article>
+<article data-reveal>
   <img
     src={asset(master.photo)}
     alt={master.name}

@@ -207,6 +207,12 @@ h2 {
   gap: var(--gap);
   margin-bottom: 32px;
 }
+[data-reveal-pending] {
+  opacity: 0;
+}
+[data-reveal-pending]:focus-within {
+  opacity: 1;
+}
 .controls {
   display: flex;
   align-items: center;
@@ -258,6 +264,9 @@ h2 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal-pending] {
+    opacity: 1;
+  }
   *,
   *::before,
   *::after {

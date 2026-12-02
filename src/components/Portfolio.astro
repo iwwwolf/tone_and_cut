@@ -1,10 +1,12 @@
 ---
 import { works, masters } from "../data/content.js";
 import WorkCard from "./WorkCard.astro";
+import SectionSlash from "./SectionSlash.astro";
 ---
 
 <section class="section wrap portfolio" id="works" aria-labelledby="works-title">
-  <div class="section-head">
+  <SectionSlash />
+  <div class="section-head" data-reveal>
     <div>
       <p class="eyebrow">
         <span class="rule"></span>Портфолио
@@ -27,6 +29,7 @@ import WorkCard from "./WorkCard.astro";
   <div
     class="work-track"
     id="work-track"
+    data-reveal-group
     aria-label="Слайдер работ"
     tabindex="0"
   >

@@ -1,11 +1,13 @@
 ---
 import { interiors } from "../data/content.js";
 import { asset } from "../lib/asset.js";
+import SectionSlash from "./SectionSlash.astro";
 ---
 
 <section class="band" id="space" aria-labelledby="space-title">
   <div class="wrap section">
-    <div class="section-head">
+    <SectionSlash />
+    <div class="section-head" data-reveal>
       <div>
         <p class="eyebrow">
           <span class="rule"></span>Пространство
@@ -13,9 +15,10 @@ import { asset } from "../lib/asset.js";
         <h2 id="space-title">Внутри салона</h2>
       </div>
     </div>
-    <div id="salon-grid" class="salon-grid">
+    <div id="salon-grid" class="salon-grid" data-reveal-group>
       {interiors.map((item, index) => (
         <button
+          data-reveal
           data-interior={index}
           aria-label={"Увеличить фото: " + item.alt}
         >

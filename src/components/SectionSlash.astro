@@ -1,0 +1,33 @@
+<span class="section-slash" aria-hidden="true"><span data-reveal="slash"></span></span>
+
+<style is:global>
+  .section:has(> .section-slash) {
+    position: relative;
+  }
+  .section-slash {
+    position: absolute;
+    top: -18px;
+    right: clamp(28px, 9vw, 128px);
+    width: 28px;
+    height: 68px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .section-slash > span {
+    display: block;
+    width: 1.5px;
+    height: 100%;
+    margin-inline: auto;
+    background: var(--primary-light);
+    opacity: 0.7;
+    transform: skewX(-20deg);
+    transform-origin: bottom;
+  }
+  @media (max-width: 640px) {
+    .section-slash {
+      top: -12px;
+      height: 40px;
+      right: 30px;
+    }
+  }
+</style>
