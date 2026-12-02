@@ -142,6 +142,7 @@ for (const master of masters) {
   const link = element("a", "text-link", "Записаться к мастеру");
   link.dataset.book = master.id;
   link.href = master.bookingUrl || bookingUrl || "#booking";
+  link.target = master.bookingUrl || bookingUrl ? '_blank' : '';
   link.setAttribute("aria-label", "Записаться к мастеру: " + master.name);
   card.append(photo(master.photo, master.name), element("h3", "", master.name),
     element("p", "muted", master.role + " · Опыт " + master.experience), link);

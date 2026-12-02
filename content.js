@@ -2,7 +2,7 @@
 export const bookingUrl = "";
 
 export const masters = [
-  { id: "anna", name: "Анна Левина", role: "Стилист по стрижкам", experience: "8 лет", photo: "images/stylist-1.webp", bookingUrl: "yandex.ru" },
+  { id: "anna", name: "Анна Левина", role: "Стилист по стрижкам", experience: "8 лет", photo: "images/stylist-1.webp", bookingUrl: "https://www.yclients.ru/" },
   { id: "ilya", name: "Илья Серов", role: "Стилист-колорист", experience: "7 лет", photo: "images/stylist-2.webp" },
   { id: "vera", name: "Вера Миронова", role: "Колорист", experience: "6 лет", photo: "images/stylist-3.webp" },
 ];
