@@ -32,7 +32,7 @@ npm run preview
 
 Предпросмотр сборки откроется по адресу `http://localhost:4321/tone_and_cut/`. Итоговые HTML, CSS и JS минифицируются. Карточки и все категории цен формируются при сборке.
 
-GitHub Actions в `.github/workflows/static.yml` устанавливает зависимости, собирает сайт и публикует `dist/` при пуше в `main`. В настройках GitHub Pages выберите Source → GitHub Actions. Для проверки другой ветки можно вручную запустить workflow через Actions → Run workflow.
+GitHub Actions в `.github/workflows/static.yml` устанавливает зависимости, собирает сайт и публикует `dist/` при пуше в `refactor`. В настройках GitHub Pages выберите Source → GitHub Actions. Для проверки другой ветки можно вручную запустить workflow через Actions → Run workflow.
 
 В `astro.config.mjs` указаны `site: 'https://iwwwolf.github.io'` и `base: '/tone_and_cut'`. Для размещения в корне другого домена замените `site` на его адрес, а `base` на `'/'`, затем выполните сборку. На обычный хостинг загрузите содержимое `dist/`. Хостинг раздаёт готовые файлы.
 
@@ -41,7 +41,7 @@ GitHub Actions в `.github/workflows/static.yml` устанавливает за
 1. Положите новые фото или видео в `public/images/`.
 2. В `src/data/content.js` добавьте мастера в массив `masters`. Укажите уникальный `id`, имя, специализацию, опыт и путь к портрету.
 3. Добавьте работу в `works`. В поле `masterId` укажите идентификатор её автора. Порядок элементов в `works` определяет порядок карточек. Порядок элементов в `media` задаёт порядок кадров.
-4. Проверьте результат локально. После коммита и пуша в main GitHub Actions пересоберёт сайт.
+4. Проверьте результат локально. После коммита и пуша в refactor GitHub Actions пересоберёт сайт.
 
 Пример работы с фото и видео:
 
