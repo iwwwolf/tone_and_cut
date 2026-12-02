@@ -34,7 +34,10 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-art" src="images/hero.webp" alt="" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 640px)" srcset="images/hero-mobile.jpg">
+        <img class="hero-art" src="images/hero.webp" alt="" fetchpriority="high">
+      </picture>
       <div class="hero-shade"></div>
       <div class="wrap hero-content">
         <p class="eyebrow hero-kicker"><span class="rule"></span>Студия волос <span class="slash">/</span> Новосибирск</p>
@@ -56,8 +59,9 @@
       <p class="sr" role="status" id="work-status"></p>
     </section>
     <section class="band" id="prices" aria-labelledby="prices-title"><div class="wrap section price-layout">
-      <div><p class="eyebrow"><span class="rule"></span>Прейскурант</p><h2 id="prices-title">Услуги и цены</h2><p class="muted note">Время и стоимость зависят от длины волос и техники. Обсудим детали перед началом работы.</p><a class="book" href="#booking" data-book>Подобрать время</a></div>
-      <div><div class="filters" id="categories" role="group" aria-label="Категории услуг"></div><div id="service-list" aria-live="polite"></div></div>
+      <div class="price-heading"><p class="eyebrow"><span class="rule"></span>Прейскурант</p><h2 id="prices-title">Услуги и цены</h2></div>
+      <div class="price-services"><div class="filters" id="categories" role="group" aria-label="Категории услуг"></div><div id="service-list" aria-live="polite"></div></div>
+      <div class="price-action"><p class="muted note">Время и стоимость зависят от длины волос и техники. Обсудим детали перед началом работы.</p><a class="book" href="#booking" data-book>Подобрать время</a></div>
     </div></section>
     <section class="wrap section" id="team" aria-labelledby="team-title">
       <div class="section-head"><div><p class="eyebrow"><span class="rule"></span>Команда</p><h2 id="team-title">Наши мастера</h2></div></div>
@@ -79,7 +83,7 @@
   <dialog id="gallery" aria-labelledby="gallery-title">
     <div class="dialog-head"><div><h2 id="gallery-title"></h2><p id="gallery-byline" class="muted"></p></div><button class="round" data-close aria-label="Закрыть галерею"><svg class="icon"><use href="#close"/></svg></button></div>
     <div id="media-track" class="media-track" tabindex="0" aria-label="Фотографии и видео"></div>
-    <div class="gallery-footer"><span id="media-count" aria-live="polite"></span><div class="controls"><button class="round" id="media-prev" aria-label="Предыдущий кадр"><svg class="icon"><use href="#prev"/></svg></button><button class="round" id="media-next" aria-label="Следующий кадр"><svg class="icon"><use href="#next"/></svg></button></div></div>
+    <div class="gallery-footer"><div class="gallery-navigation"><button class="round" id="media-prev" aria-label="Предыдущий кадр"><svg class="icon"><use href="#prev"/></svg></button><span id="media-count" aria-live="polite"></span><button class="round" id="media-next" aria-label="Следующий кадр"><svg class="icon"><use href="#next"/></svg></button></div><a class="book" id="gallery-book" href="#booking" data-book hidden></a></div>
   </dialog>
   <dialog id="booking" aria-labelledby="booking-title">
     <div class="dialog-head"><p class="eyebrow"><span class="rule"></span>Тон и Срез</p><button class="round" data-close aria-label="Закрыть окно записи"><svg class="icon"><use href="#close"/></svg></button></div>

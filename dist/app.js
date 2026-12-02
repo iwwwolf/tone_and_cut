@@ -76,16 +76,29 @@ function arrowKeys(event, carousel) {
 const mediaTrack = $("#media-track");
 const mediaSlider = slider(mediaTrack, $("#media-prev"), $("#media-next"), index => {
   $("#media-count").textContent = (index + 1) + " / " + mediaTrack.children.length;
+  const activeMedia = mediaTrack.children[index]?.firstElementChild;
+  const height = activeMedia?.getBoundingClientRect().height;
+  if (height) mediaTrack.style.setProperty("--media-height", height + "px");
   for (const video of mediaTrack.querySelectorAll("video")) {
     if (video.parentElement !== mediaTrack.children[index]) video.pause();
   }
 });
 gallery.addEventListener("keydown", event => arrowKeys(event, mediaSlider));
-gallery.addEventListener("close", () => mediaTrack.replaceChildren());
+gallery.addEventListener("close", () => {
+  mediaTrack.replaceChildren();
+  mediaTrack.style.removeProperty("--media-height");
+});
 
-function openGallery(title, byline, media, index = 0) {
+function openGallery(title, byline, media, index = 0, master) {
   $("#gallery-title").textContent = title;
   $("#gallery-byline").textContent = byline;
+  const bookLink = $("#gallery-book");
+  bookLink.hidden = !master;
+  bookLink.dataset.book = master?.id || "";
+  bookLink.textContent = master?.bookingName ? "Записаться к " + master.bookingName : "Записаться к мастеру";
+  bookLink.setAttribute("aria-label", master ? "Записаться к мастеру: " + master.name : "Записаться к мастеру");
+  configureBooking(bookLink);
+  mediaTrack.style.removeProperty("--media-height");
   mediaTrack.replaceChildren(...media.map(item => {
     const frame = element("div", "media-frame");
     if (item.type === "video") {
@@ -94,6 +107,7 @@ function openGallery(title, byline, media, index = 0) {
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
+      video.addEventListener("loadedmetadata", () => mediaSlider.update());
       video.setAttribute("aria-label", item.alt);
       if (item.poster) video.poster = item.poster;
       if (item.captions) {
@@ -103,7 +117,9 @@ function openGallery(title, byline, media, index = 0) {
       }
       frame.append(video);
     } else {
-      frame.append(photo(item.src, item.alt));
+      const img = photo(item.src, item.alt);
+      img.addEventListener("load", () => mediaSlider.update());
+      frame.append(img);
     }
     return frame;
   }));
@@ -122,7 +138,7 @@ for (const work of works) {
   const byline = "Мастер · " + master.name;
   button.append(cover, element("span", "work-title", work.title), element("span", "work-by", byline));
   button.setAttribute("aria-label", "Открыть работу «" + work.title + "». " + byline + ". Кадров: " + work.media.length);
-  button.addEventListener("click", () => openGallery(work.title, byline, work.media));
+  button.addEventListener("click", () => openGallery(work.title, byline, work.media, 0, master));
   workTrack.append(button);
 }
 const workSlider = slider(workTrack, $("#works-prev"), $("#works-next"), () => {
@@ -191,18 +207,23 @@ document.addEventListener("keydown", event => {
     menu.focus();
   }
 });
-for (const link of document.querySelectorAll("[data-book]")) {
+function configureBooking(link) {
   const master = masterById.get(link.dataset.book);
   const url = master?.bookingUrl || bookingUrl;
-  if (url) {
-    link.href = url;
-  } else {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      $("#booking-context").textContent = master ? "Ваш мастер — " + master.name : "";
-      booking.showModal();
-    });
-  }
+  link.href = url || "#booking";
+  link.target = url && master ? "_blank" : "";
+  link.rel = url ? "noopener" : "";
+}
+for (const link of document.querySelectorAll("[data-book]")) {
+  configureBooking(link);
+  link.addEventListener("click", event => {
+    const master = masterById.get(link.dataset.book);
+    if (master?.bookingUrl || bookingUrl) return;
+    event.preventDefault();
+    $("#booking-context").textContent = master ? "Ваш мастер — " + master.name : "";
+    if (gallery.open) gallery.close();
+    booking.showModal();
+  });
 }
 $("#booking-prices").addEventListener("click", () => booking.close());
 for (const dialog of [gallery, booking]) {
