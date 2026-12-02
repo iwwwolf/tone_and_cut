@@ -1,0 +1,126 @@
+---
+import { works, masters } from "../data/content.js";
+import WorkCard from "./WorkCard.astro";
+---
+
+<section class="section wrap" id="works" aria-labelledby="works-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">
+        <span class="rule"></span>Портфолио
+      </p>
+      <h2 id="works-title">Работы мастеров</h2>
+    </div>
+    <div class="controls">
+      <button class="round" id="works-prev" aria-label="Предыдущая работа">
+        <svg class="icon">
+          <use href="#prev" />
+        </svg>
+      </button>
+      <button class="round" id="works-next" aria-label="Следующая работа">
+        <svg class="icon">
+          <use href="#next" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div
+    class="work-track"
+    id="work-track"
+    aria-label="Слайдер работ"
+    tabindex="0"
+  >
+    {works.map((work, index) => (
+      <WorkCard
+        work={work}
+        index={index}
+        master={masters.find((master) => master.id === work.masterId)}
+      />
+    ))}
+  </div>
+  <p class="sr" role="status" id="work-status"></p>
+</section>
+<style is:global>
+  .work-track {
+    gap: var(--gap);
+  }
+  .work-card {
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    scroll-snap-align: start;
+  }
+  .work-card:focus-visible,
+  .salon-grid button:focus-visible {
+    outline-offset: -3px;
+  }
+  .cover {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #2d2d27;
+  }
+  .cover img {
+    aspect-ratio: 1.1;
+    object-fit: cover;
+    object-position: 50% 36%;
+    transition: transform 0.35s;
+  }
+  .work-card:hover .cover img,
+  .salon-grid button:hover img {
+    transform: scale(1.025);
+  }
+  .media-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #ffffff36;
+    padding: 4px 9px;
+    background: #191a17d9;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: white;
+  }
+  .media-badge svg {
+    width: 15px;
+    height: 15px;
+  }
+  .work-title {
+    display: block;
+    font-weight: 550;
+    font-size: clamp(1.24rem, 1.65vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.04em;
+  }
+  .work-title {
+    margin-top: 14px;
+  }
+  .work-by {
+    color: var(--soft);
+  }
+  .work-by {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 850px) {
+    .work-card {
+      flex-basis: 44%;
+    }
+  }
+  @media (max-width: 640px) {
+    .work-card {
+      flex-basis: 82%;
+    }
+    .cover img {
+      aspect-ratio: 1.04;
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import { bookingUrl } from "../data/content.js";
+import { asset } from "../lib/asset.js";
+const { master } = Astro.props;
+const url = master.bookingUrl || bookingUrl;
+---
+
+<article>
+  <img
+    src={asset(master.photo)}
+    alt={master.name}
+    loading="lazy"
+    decoding="async"
+  />
+  <h3>{master.name}</h3>
+  <p class="muted">
+    {master.role} · Опыт {master.experience}
+  </p>
+  <a
+    class="text-link"
+    data-book={master.id}
+    href={url || "#booking"}
+    target={url ? "_blank" : undefined}
+    rel={url ? "noopener" : undefined}
+    aria-label={"Записаться к мастеру: " + master.name}
+  >
+    Записаться к мастеру
+  </a>
+</article>

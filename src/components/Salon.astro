@@ -1,0 +1,61 @@
+---
+import { interiors } from "../data/content.js";
+import { asset } from "../lib/asset.js";
+---
+
+<section class="band" id="space" aria-labelledby="space-title">
+  <div class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">
+          <span class="rule"></span>Пространство
+        </p>
+        <h2 id="space-title">Внутри салона</h2>
+      </div>
+    </div>
+    <div id="salon-grid" class="salon-grid">
+      {interiors.map((item, index) => (
+        <button
+          data-interior={index}
+          aria-label={"Увеличить фото: " + item.alt}
+        >
+          <img
+            src={asset(item.src)}
+            alt={item.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+<style is:global>
+  .salon-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: var(--gap);
+  }
+  .salon-grid button {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+    background: var(--bg);
+    border-radius: 3px;
+  }
+  .salon-grid img {
+    height: clamp(220px, 30vw, 440px);
+    object-fit: cover;
+    transition: transform 0.35s;
+  }
+  @media (max-width: 640px) {
+    .salon-grid {
+      grid-template-columns: 1fr;
+    }
+    .salon-grid img {
+      height: auto;
+      aspect-ratio: 1.55;
+    }
+  }
+</style>

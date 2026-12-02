@@ -1,0 +1,137 @@
+<dialog id="gallery" aria-labelledby="gallery-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="gallery-title"></h2>
+      <p id="gallery-byline" class="muted"></p>
+    </div>
+    <button class="round" data-close aria-label="Закрыть галерею">
+      <svg class="icon">
+        <use href="#close" />
+      </svg>
+    </button>
+  </div>
+  <div
+    id="media-track"
+    class="media-track"
+    tabindex="0"
+    aria-label="Фотографии и видео"
+  ></div>
+  <div class="gallery-footer">
+    <div class="gallery-navigation">
+      <button class="round --small" id="media-prev" aria-label="Предыдущий кадр">
+        <svg class="icon">
+          <use href="#prev" />
+        </svg>
+      </button>
+      <span id="media-count" aria-live="polite"></span>
+      <button class="round --small" id="media-next" aria-label="Следующий кадр">
+        <svg class="icon">
+          <use href="#next" />
+        </svg>
+      </button>
+    </div>
+    <a class="book" id="gallery-book" href="#booking" data-book hidden></a>
+  </div>
+</dialog>
+<style is:global>
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  .work-track,
+  .media-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .work-track::-webkit-scrollbar,
+  .media-track::-webkit-scrollbar {
+    display: none;
+  }
+  dialog {
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 20px;
+    max-height: 96dvh;
+  }
+  dialog::backdrop {
+    background: #080907df;
+  }
+  .dialog-head,
+  .gallery-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .dialog-head {
+    margin-bottom: 14px;
+  }
+  #gallery {
+    width: min(940px, 96vw);
+  }
+  dialog h2 {
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+  }
+  .media-track {
+    background: #111210;
+    align-items: flex-start;
+    height: var(--media-height, auto);
+  }
+  .media-frame {
+    flex: 0 0 100%;
+    min-width: 0;
+    min-height: 1px;
+    scroll-snap-align: center;
+  }
+  .media-frame img,
+  .media-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(64dvh, 660px);
+    object-fit: contain;
+  }
+  .gallery-footer {
+    margin-top: 14px;
+  }
+  .gallery-navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+  }
+  #media-count {
+    min-width: 3ch;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  #gallery-book {
+    font-size: 0.88rem;
+    padding-inline: 16px;
+  }
+  @media (max-width: 640px) {
+    #gallery {
+      padding: 12px;
+    }
+    #gallery .dialog-head {
+      gap: 8px;
+    }
+    #gallery .dialog-head .round {
+      flex: none;
+    }
+    .gallery-footer {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .gallery-navigation {
+      gap: 6px;
+    }
+    #gallery-book {
+      flex: 1;
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import { asset } from "../lib/asset.js";
+const { work, master, index } = Astro.props;
+const image = work.media.find((item) => item.type !== "video");
+const cover = work.cover || image?.src || work.media[0].poster;
+const byline = "Мастер · " + master.name;
+---
+
+<button
+  class="work-card"
+  data-work={index}
+  aria-label={
+    "Открыть работу «" +
+    work.title +
+    "». " +
+    byline +
+    ". Кадров: " +
+    work.media.length
+  }
+>
+  <span class="cover">
+    <img src={asset(cover)} alt="" loading="lazy" decoding="async" />
+    <span class="media-badge" aria-hidden="true">
+      <svg class="icon">
+        <use href="#frames" />
+      </svg>
+      {work.media.length}
+    </span>
+  </span>
+  <span class="work-title">{work.title}</span>
+  <span class="work-by">{byline}</span>
+</button>

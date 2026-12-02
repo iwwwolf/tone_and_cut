@@ -1,0 +1,141 @@
+---
+import { prices } from "../data/content.js";
+---
+
+<section class="band" id="prices" aria-labelledby="prices-title">
+  <div class="wrap section price-layout">
+    <div class="price-heading">
+      <p class="eyebrow">
+        <span class="rule"></span>Прейскурант
+      </p>
+      <h2 id="prices-title">Услуги и цены</h2>
+    </div>
+    <div class="price-services">
+      <div
+        class="filters"
+        id="categories"
+        role="group"
+        aria-label="Категории услуг"
+      >
+        {Object.keys(prices).map((category, index) => (
+          <button
+            class="filter"
+            aria-pressed={index === 0}
+            data-category={index}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+      <div id="service-list" aria-live="polite">
+        {Object.values(prices).map((services, index) => (
+          <div data-price-panel={index} hidden={index !== 0}>
+            {services.map((service) => (
+              <div class="service">
+                <div>
+                  <span>{service.name}</span>
+                  <span class="duration">{service.time}</span>
+                </div>
+                <strong>{service.price}</strong>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="price-action">
+      <p class="muted note">
+        Время и стоимость зависят от длины волос и техники. Обсудим детали перед
+        началом работы.
+      </p>
+      <a class="book" href="#booking" data-book>
+        Подобрать время
+      </a>
+    </div>
+  </div>
+</section>
+<style is:global>
+  .round:not(:disabled):hover,
+  .filter:not([aria-pressed="true"]):hover {
+    border-color: var(--primary);
+    color: var(--text-on-primary);
+  }
+  .price-layout {
+    display: grid;
+    grid-template-columns: 4.5fr 6fr;
+    gap: clamp(32px, 7vw, 128px);
+  }
+  .price-layout {
+    grid-template-areas: "heading services" "action services";
+    grid-template-rows: auto 1fr;
+    row-gap: 0;
+  }
+  .price-heading {
+    grid-area: heading;
+  }
+  .price-services {
+    grid-area: services;
+    min-width: 0;
+  }
+  .price-action {
+    grid-area: action;
+  }
+  .note {
+    margin: 22px 0 26px;
+    max-width: 32ch;
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .filter {
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 0.92rem;
+  }
+  .filter[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--text-on-primary);
+  }
+  .service {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .service span,
+  .service strong {
+    display: block;
+  }
+  .service .duration {
+    color: var(--soft);
+    font-size: 0.85rem;
+    margin-top: 3px;
+  }
+  .service strong {
+    font-weight: 620;
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .price-layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .price-layout {
+      grid-template-areas: "heading" "services" "action";
+      grid-template-rows: auto;
+    }
+    .price-action .note {
+      margin-top: 0;
+      max-width: 40ch;
+    }
+  }
+</style>

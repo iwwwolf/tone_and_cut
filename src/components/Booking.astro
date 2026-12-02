@@ -1,0 +1,33 @@
+<dialog id="booking" aria-labelledby="booking-title">
+  <div class="dialog-head">
+    <p class="eyebrow">
+      <span class="rule"></span>Тон и Срез
+    </p>
+    <button class="round" data-close aria-label="Закрыть окно записи">
+      <svg class="icon">
+        <use href="#close" />
+      </svg>
+    </button>
+  </div>
+  <h2 id="booking-title">Онлайн-запись</h2>
+  <p id="booking-context"></p>
+  <p class="muted">
+    Это демонстрационная версия. После подключения YCLIENTS здесь можно будет
+    выбрать мастера и свободное время.
+  </p>
+  <a class="book" href="#prices" id="booking-prices">
+    Посмотреть цены
+  </a>
+</dialog>
+<style is:global>
+  #booking {
+    width: min(440px, 92vw);
+    padding: 26px;
+  }
+  #booking > p:not(:empty) {
+    margin-top: 16px;
+  }
+  #booking .book {
+    margin-top: 24px;
+  }
+</style>

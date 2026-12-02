@@ -1,0 +1,118 @@
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Тон и Срез, на главную">
+      <svg aria-hidden="true">
+        <use href="#mark" />
+      </svg>
+      Тон и Срез
+    </a>
+    <nav id="site-nav" aria-label="Разделы сайта">
+      <a href="#works">Работы</a>
+      <a href="#prices">Услуги и цены</a>
+      <a href="#team">Мастера</a>
+      <a href="#space">Салон</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="book header-book" href="#booking" data-book>
+      Записаться
+    </a>
+    <button
+      class="menu-toggle"
+      aria-label="Открыть меню"
+      aria-controls="site-nav"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+<style is:global>
+  .header {
+    position: relative;
+    z-index: 3;
+    background: #171816;
+    border-bottom: 1px solid #32342c;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-height: 76px;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: clamp(16px, 2.2vw, 40px);
+    flex: 1;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #d2d2cb;
+    font-size: 0.9rem;
+  }
+  .header-book {
+    min-height: 42px;
+    padding: 8px 22px;
+    background: transparent;
+    border: 1px solid #74796a;
+    color: var(--ink);
+    font-size: 0.88rem;
+  }
+  .header-book:hover {
+    /* color: var(--text-on-primary); */
+    border-color: var(--primary-light);
+    background: transparent;
+  }
+  .menu-toggle {
+    display: none;
+  }
+  @media (max-width: 850px) {
+    .header-inner {
+      gap: 14px;
+      min-height: 64px;
+    }
+    .header-book {
+      margin-left: auto;
+      min-height: 44px;
+    }
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      align-content: center;
+      justify-content: center;
+      gap: 5px;
+      background: transparent;
+      border: 0;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+    nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto;
+      background: var(--bg);
+      padding: 12px var(--gutter) 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    nav.open {
+      display: grid;
+      gap: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .header-inner {
+      gap: 6px;
+    }
+    .header-book {
+      padding-inline: 13px;
+    }
+  }
+</style>

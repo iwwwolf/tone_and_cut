@@ -1,0 +1,48 @@
+---
+import { masters } from "../data/content.js";
+import MasterCard from "./MasterCard.astro";
+---
+
+<section class="wrap section" id="team" aria-labelledby="team-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">
+        <span class="rule"></span>Команда
+      </p>
+      <h2 id="team-title">Наши мастера</h2>
+    </div>
+  </div>
+  <div class="team-grid" id="team-grid">
+    {masters.map((master) => (
+      <MasterCard master={master} />
+    ))}
+  </div>
+</section>
+<style is:global>
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .team-grid img {
+    aspect-ratio: 4/4.4;
+    object-fit: cover;
+    object-position: center 32%;
+    border-radius: 3px;
+  }
+  .team-grid h3 {
+    margin: 16px 0 4px;
+  }
+  .team-grid .text-link {
+    margin-top: 7px;
+  }
+  @media (max-width: 640px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .team-grid img {
+      max-height: 410px;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import { asset } from "../lib/asset.js";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Portfolio from "../components/Portfolio.astro";
+import PriceList from "../components/PriceList.astro";
+import Team from "../components/Team.astro";
+import Salon from "../components/Salon.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import Gallery from "../components/Gallery.astro";
+import Booking from "../components/Booking.astro";
+import Icons from "../components/Icons.astro";
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171816" />
+    <meta
+      name="description"
+      content="Тон и Срез — студия стрижек и цвета в Новосибирске. Работы мастеров, услуги и цены, команда и контакты."
+    />
+    <title>Тон и Срез — студия стрижек и цвета в Новосибирске</title>
+    <link rel="icon" href={asset("mark.svg")} type="image/svg+xml" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      К содержанию
+    </a>
+    <Icons />
+    <Header />
+    <main id="main">
+      <Hero />
+      <Portfolio />
+      <PriceList />
+      <Team />
+      <Salon />
+      <Contacts />
+    </main>
+    <Footer />
+    <Gallery />
+    <Booking />
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>
