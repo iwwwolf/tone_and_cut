@@ -224,7 +224,7 @@ h2 {
   height: 28px;
 }
 @media (min-width: 851px) {
-  #works .controls {
+  .portfolio .controls {
     display: none;
   }
 }

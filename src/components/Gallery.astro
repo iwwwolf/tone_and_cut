@@ -1,4 +1,4 @@
-<dialog id="gallery" aria-labelledby="gallery-title">
+<dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
   <div class="dialog-head">
     <div>
       <h2 id="gallery-title"></h2>
@@ -23,14 +23,14 @@
           <use href="#prev" />
         </svg>
       </button>
-      <span id="media-count" aria-live="polite"></span>
+      <span id="media-count" class="media-count" aria-live="polite"></span>
       <button class="round --small" id="media-next" aria-label="Следующий кадр">
         <svg class="icon">
           <use href="#next" />
         </svg>
       </button>
     </div>
-    <a class="book" id="gallery-book" href="#booking" data-book hidden></a>
+    <a class="book gallery-book" id="gallery-book" href="#booking" data-book hidden></a>
   </div>
 </dialog>
 <style is:global>
@@ -70,7 +70,7 @@
   .dialog-head {
     margin-bottom: 14px;
   }
-  #gallery {
+  .gallery {
     width: min(940px, 96vw);
   }
   dialog h2 {
@@ -104,23 +104,23 @@
     gap: 12px;
     flex: none;
   }
-  #media-count {
+  .media-count {
     min-width: 3ch;
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
-  #gallery-book {
+  .gallery-book {
     font-size: 0.88rem;
     padding-inline: 16px;
   }
   @media (max-width: 640px) {
-    #gallery {
+    .gallery {
       padding: 12px;
     }
-    #gallery .dialog-head {
+    .gallery .dialog-head {
       gap: 8px;
     }
-    #gallery .dialog-head .round {
+    .gallery .dialog-head .round {
       flex: none;
     }
     .gallery-footer {
@@ -130,7 +130,7 @@
     .gallery-navigation {
       gap: 6px;
     }
-    #gallery-book {
+    .gallery-book {
       flex: 1;
     }
   }
