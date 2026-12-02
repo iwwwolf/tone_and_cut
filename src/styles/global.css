@@ -1,7 +1,15 @@
 @font-face {
-  font-family: Manrope;
-  src: url("../../public/fonts/manrope.ttf") format("truetype");
-  font-weight: 200 800;
+  font-family: "Prata";
+  src: url("../../public/fonts/Prata-Regular.woff2") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("../../public/fonts/Onest-Variable.woff2") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
 }
 :root {
@@ -15,6 +23,8 @@
   --primary: #8C6D4F;
   --primary-light: #CFB385;
   --text-on-primary: #f3eee5;
+  --font-display: "Prata", Georgia, serif;
+  --font-text: "Onest", Arial, sans-serif;
   --gutter: clamp(20px, 5.4vw, 96px);
   --section: clamp(64px, 6vw, 96px);
   --gap: clamp(16px, 2vw, 32px);
@@ -28,10 +38,7 @@ html {
 }
 body {
   margin: 0;
-  font:
-    450 1rem/1.55 Manrope,
-    Arial,
-    sans-serif;
+  font: 400 1rem/1.55 var(--font-text);
   background: var(--bg);
   color: var(--ink);
 }
@@ -77,6 +84,11 @@ h2,
 h3 {
   font-weight: 500;
 }
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
 img {
   display: block;
   width: 100%;
@@ -119,9 +131,10 @@ img {
   align-items: center;
   gap: 9px;
   white-space: nowrap;
+  font-family: var(--font-display);
   font-size: 1.32rem;
-  letter-spacing: -0.055em;
-  font-weight: 740;
+  letter-spacing: -0.035em;
+  font-weight: 400;
 }
 .brand svg {
   width: 32px;
@@ -138,7 +151,7 @@ img {
   border-radius: 5px;
   background: var(--primary);
   color: var(--text-on-primary);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.96rem;
 }
 .book:hover {
@@ -151,8 +164,8 @@ img {
   gap: 12px;
   font-size: 0.75rem;
   line-height: 1.35;
-  font-weight: 650;
-  letter-spacing: 0.17em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .rule {
@@ -166,11 +179,10 @@ img {
   margin-inline: -4px;
 }
 h1 {
-  font-size: clamp(5.7rem, 8.8vw, 10rem);
-  line-height: 0.85;
-  letter-spacing: -0.082em;
+  font-size: clamp(5.2rem, 8.2vw, 9rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   margin: 28px 0;
-  font-weight: 540;
 }
 .text-link {
   display: inline-flex;
@@ -190,9 +202,9 @@ h1 {
   border-block: 1px solid #33352f;
 }
 h2 {
-  font-size: clamp(2.35rem, 4.15vw, 4.5rem);
-  line-height: 1.09;
-  letter-spacing: -0.065em;
+  font-size: clamp(2.25rem, 3.65vw, 4rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 .eyebrow + h2 {
   margin-top: 13px;
@@ -241,7 +253,7 @@ h2 {
     height: 27px;
   }
   h1 {
-    font-size: clamp(3.5rem, 15.5vw, 6rem);
+    font-size: clamp(3.1rem, 13.6vw, 5.25rem);
     margin: 20px 0;
   }
   .eyebrow {
@@ -252,7 +264,7 @@ h2 {
     margin-bottom: 22px;
   }
   .section-head h2 {
-    font-size: clamp(1.9rem, 7.8vw, 2.6rem);
+    font-size: clamp(1.65rem, 6.7vw, 2.125rem);
   }
   .controls {
     gap: 5px;
@@ -267,5 +279,5 @@ h2 {
   }
 }
 
-h3 { display: block; font-weight: 550; font-size: clamp(1.24rem, 1.65vw, 1.75rem); line-height: 1.3; letter-spacing: -0.04em; }
+h3 { display: block; font-weight: 500; font-size: clamp(1.24rem, 1.65vw, 1.75rem); line-height: 1.3; letter-spacing: -0.025em; }
 .muted { color: var(--soft); }

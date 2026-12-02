@@ -22,13 +22,13 @@ import { asset } from "../lib/asset.js";
       Новосибирск
     </p>
     <h1 id="hero-title">
-      Тон <i>и</i>
+      Тон <span class="hero-and">и</span>
       <br />
       Срез
     </h1>
     <p class="hero-copy">
       Стрижки и окрашивание с вниманием
-      <br class="desktop-br" /> к вашей текстуре и ритму жизни.
+      <br class="desktop-br" /> к&nbsp;вашей текстуре и ритму жизни.
     </p>
     <div class="hero-actions">
       <a class="book" href="#booking" data-book>
@@ -99,13 +99,11 @@ import { asset } from "../lib/asset.js";
   .hero-kicker {
     color: #e2e4d8;
   }
-  h1 i {
+  .hero-and {
     display: inline-block;
-    font-style: normal;
-    transform: skewX(-14deg);
     color: var(--primary);
-    font-weight: 350;
-    margin-left: 0.045em;
+    font-size: 0.8em;
+    margin-left: 0.025em;
   }
   .hero-copy {
     color: #dfded7;
@@ -176,6 +174,9 @@ import { asset } from "../lib/asset.js";
     }
     .hero-actions .book {
       padding-inline: 16px;
+    }
+    .desktop-br {
+      display: none;
     }
     .hero-foot {
       gap: 9px;
