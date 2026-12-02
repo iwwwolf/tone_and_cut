@@ -1,9 +1,10 @@
+---
+import Wordmark from "./Wordmark.astro";
+---
+
 <footer class="wrap">
-  <a class="brand" href="#top">
-    <svg aria-hidden="true">
-      <use href="#mark" />
-    </svg>
-    Тон и Срез
+  <a class="brand" href="#top" aria-label="Тон/Срез, на главную">
+    <Wordmark />
   </a>
   <span>Демонстрационная версия студии</span>
 </footer>
@@ -16,7 +17,7 @@
     padding-block: 24px;
     border-top: 1px solid var(--line);
   }
-  footer span {
+  footer > span {
     color: var(--soft);
     font-size: 0.8rem;
   }

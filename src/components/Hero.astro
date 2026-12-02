@@ -18,11 +18,11 @@ import { asset } from "../lib/asset.js";
   <div class="hero-shade"></div>
   <div class="wrap hero-content">
     <p class="eyebrow hero-kicker">
-      <span class="rule"></span>Студия волос <span class="slash">/</span>{" "}
+      <span class="rule"></span>Студия волос <span aria-hidden="true">·</span>{" "}
       Новосибирск
     </p>
-    <h1 id="hero-title">
-      Тон <span class="hero-and">и</span>
+    <h1 id="hero-title" aria-label="Тон/Срез">
+      Тон<span class="hero-slash">/</span>
       <br />
       Срез
     </h1>
@@ -99,11 +99,14 @@ import { asset } from "../lib/asset.js";
   .hero-kicker {
     color: #e2e4d8;
   }
-  .hero-and {
+  .hero-slash {
     display: inline-block;
-    color: var(--primary);
-    font-size: 0.8em;
-    margin-left: 0.025em;
+    color: var(--primary-light);
+    font-family: var(--font-text);
+    font-size: 1.05em;
+    font-weight: 200;
+    line-height: 0.85;
+    margin-left: 0.06em;
   }
   .hero-copy {
     color: #dfded7;
